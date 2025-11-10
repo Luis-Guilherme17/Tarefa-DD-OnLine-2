@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alerta de Temperatura</title>
+</head>
+<body>
+    <h3>Alerta de Temperatura</h3>
+    <input type="number" id="tempInput" placeholder="Temperatura em °C">
+    <button onclick="verificar()">Verificar</button>
+    <div id="resultado"></div>
+
+    <script>
+        function checarTemperatura(temperatura) {
+            if (temperatura < 10) return "Alerta de Frio";
+            else if (temperatura <= 25) return "Temperatura Ideal";
+            else return "Alerta de Calor";
+        }
+        
+        function verificar() {
+            const temp = parseFloat(document.getElementById('tempInput').value);
+            const resultado = checarTemperatura(temp);
+            document.getElementById('resultado').textContent = resultado;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verificador de Senha</title>
+</head>
+<body>
+    <h3>Verificador de Senha</h3>
+    <input type="password" id="senhaInput" placeholder="Digite a senha">
+    <button onclick="verificar()">Verificar</button>
+    <div id="resultado"></div>
+
+    <script>
+        function senhaForte(senha) {
+            return senha.length > 8 && senha !== "12345678";
+        }
+        
+        function verificar() {
+            const senha = document.getElementById('senhaInput').value;
+            const resultado = senhaForte(senha);
+            document.getElementById('resultado').textContent = resultado ? "Senha Forte" : "Senha Fraca";
+        }
+    </script>
+</body>
+</html>

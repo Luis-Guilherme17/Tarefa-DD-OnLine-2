@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dia da Semana</title>
+</head>
+<body>
+    <h3>Classificador de Dia da Semana</h3>
+    <input type="number" min="1" max="7" id="diaInput" placeholder="Número do dia (1-7)">
+    <button onclick="verificar()">Verificar</button>
+    <div id="resultado"></div>
+
+    <script>
+        function nomeDoDia(numero) {
+            switch(numero) {
+                case 1: return "Domingo";
+                case 2: return "Segunda";
+                case 3: return "Terça";
+                case 4: return "Quarta";
+                case 5: return "Quinta";
+                case 6: return "Sexta";
+                case 7: return "Sábado";
+                default: return "Número inválido";
+            }
+        }
+        
+        function verificar() {
+            const dia = parseInt(document.getElementById('diaInput').value);
+            const resultado = nomeDoDia(dia);
+            document.getElementById('resultado').textContent = resultado;
+        }
+    </script>
+</body>
+</html>

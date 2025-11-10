@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Formatacao de Telefone</title>
+</head>
+<body>
+    <h3>Formatacao de Telefone</h3>
+    <input type="text" id="telefoneInput" placeholder="Digite 8 digitos" maxlength="8">
+    <button onclick="verificar()">Formatar</button>
+    <div id="resultado"></div>
+
+    <script>
+        function formatarTelefone(numero) {
+            if (numero.length !== 8) return "Numero deve ter 8 digitos";
+            return numero.slice(0, 4) + "-" + numero.slice(4);
+        }
+        
+        function verificar() {
+            const telefone = document.getElementById('telefoneInput').value;
+            const resultado = formatarTelefone(telefone);
+            document.getElementById('resultado').textContent = resultado;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tipo de Triângulo</title>
+</head>
+<body>
+    <h3>Tipo de Triângulo</h3>
+    <input type="number" id="lado1" placeholder="Lado 1">
+    <input type="number" id="lado2" placeholder="Lado 2">
+    <input type="number" id="lado3" placeholder="Lado 3">
+    <button onclick="verificar()">Verificar</button>
+    <div id="resultado"></div>
+
+    <script>
+        function tipoTriangulo(l1, l2, l3) {
+            if (l1 === l2 && l2 === l3) return "Equilátero";
+            else if (l1 === l2 || l1 === l3 || l2 === l3) return "Isósceles";
+            else return "Escaleno";
+        }
+        
+        function verificar() {
+            const l1 = parseFloat(document.getElementById('lado1').value);
+            const l2 = parseFloat(document.getElementById('lado2').value);
+            const l3 = parseFloat(document.getElementById('lado3').value);
+            const resultado = tipoTriangulo(l1, l2, l3);
+            document.getElementById('resultado').textContent = resultado;
+        }
+    </script>
+</body>
+</html>

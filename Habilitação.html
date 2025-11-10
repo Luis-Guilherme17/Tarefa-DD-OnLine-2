@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verificador de Idade para Habilitação</title>
+</head>
+<body>
+    <h3>Verificador de Idade</h3>
+    <input type="number" id="idadeInput" placeholder="Digite a idade">
+    <button onclick="verificar()">Verificar</button>
+    <div id="resultado"></div>
+
+    <script>
+        function podeDirigir(idade) {
+            if (idade >= 18) return "Pode ser habilitado(a)";
+            else return "Ainda não pode";
+        }
+        
+        function verificar() {
+            const idade = document.getElementById('idadeInput').value;
+            const resultado = podeDirigir(idade);
+            document.getElementById('resultado').textContent = resultado;
+        }
+    </script>
+</body>
+</html>

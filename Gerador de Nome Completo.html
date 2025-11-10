@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nome Completo</title>
+</head>
+<body>
+    <h3>Gerador de Nome Completo</h3>
+    <input type="text" id="primeiroNome" placeholder="Primeiro nome">
+    <input type="text" id="sobrenome" placeholder="Sobrenome">
+    <button onclick="verificar()">Gerar</button>
+    <div id="resultado"></div>
+
+    <script>
+        function gerarNomeCompleto(pessoa) {
+            return pessoa.primeiroNome + " " + pessoa.sobrenome;
+        }
+        
+        function verificar() {
+            const primeiroNome = document.getElementById('primeiroNome').value;
+            const sobrenome = document.getElementById('sobrenome').value;
+            const pessoa = { primeiroNome, sobrenome };
+            const resultado = gerarNomeCompleto(pessoa);
+            document.getElementById('resultado').textContent = resultado;
+        }
+    </script>
+</body>
+</html>
